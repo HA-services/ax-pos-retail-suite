@@ -1,0 +1,126 @@
+// POS Retail Suite (Odoo 16)
+.pos .product .axs-product-code {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    z-index: 1;
+    max-width: 70%;
+    padding: 0 4px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #6b7280;
+    font-size: 11px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.pos .axs-order-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 6px 16px 10px;
+    color: #6b7280;
+    font-size: 13px;
+    .axs-signed {
+        color: #198754;
+    }
+}
+
+.pos .control-button.disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.pos .popup.popup-axs-signature {
+    max-width: 640px;
+    height: auto;
+    .body {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 20px;
+    }
+    .axs-signature-canvas {
+        width: 100%;
+        max-height: 40vh;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background: #fff;
+        touch-action: none;
+        cursor: crosshair;
+    }
+    .axs-signature-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        input {
+            flex: 1;
+            height: 40px;
+            padding: 0 8px;
+        }
+        .button {
+            margin: 0;
+            padding: 0 16px;
+            line-height: 40px;
+        }
+    }
+}
+
+// compact product list: one product per row
+body.axs-list-view .pos .product-list {
+    display: flex !important;
+    flex-direction: column;
+    padding: 4px;
+    .product {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+        height: 56px;
+        margin: 2px 4px;
+        .product-img {
+            position: static;
+            width: 48px;
+            height: 48px;
+            margin: 0 10px 0 4px;
+            img {
+                max-width: 48px;
+                max-height: 48px;
+            }
+        }
+        .axs-product-code {
+            position: static;
+            flex: 0 0 110px;
+            background: transparent;
+        }
+        .product-content {
+            position: static;
+            display: flex;
+            flex: 1;
+            justify-content: space-between;
+            align-items: center;
+            height: auto;
+        }
+        .product-name {
+            position: static;
+            height: auto;
+            white-space: nowrap;
+        }
+        .price-tag {
+            position: static;
+            margin-right: 10px;
+        }
+    }
+}
+
+// night mode
+body.axs-night .pos {
+    filter: invert(0.9) hue-rotate(180deg);
+
+    img,
+    .product-img,
+    canvas {
+        filter: invert(1) hue-rotate(180deg);
+    }
+}

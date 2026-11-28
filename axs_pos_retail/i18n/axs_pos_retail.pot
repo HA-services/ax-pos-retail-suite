@@ -1,0 +1,2504 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* axs_pos_retail
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 10:31+0000\n"
+"PO-Revision-Date: 2026-11-28 10:31+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "%(count)s orders imported: %(names)s"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "%(product)s, lot %(lot)s, expired on %(date)s"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "%(start)s to %(end)s, %(configs)s"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "%s products of the set are not sold in this point of sale."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.actions.report,print_report_name:axs_pos_retail.action_report_pos_receipt
+msgid "'Receipt %s' % object.name"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "4 to 12 digits"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.report_pos_receipt
+msgid "<b>Note:</b>"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_order_import_form
+msgid ""
+"<b>Order</b>, <b>Product</b> and <b>Quantity</b> are required.\n"
+"                                <b>Date</b>, <b>Customer</b>, <b>Price</b>, <b>Discount</b>, <b>Payment Method</b>\n"
+"                                and <b>Note</b> are optional."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_order_import_form
+msgid "A CSV or Excel file whose first row holds the column titles:"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "A PIN is set. Type a new one to replace it."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_approve_limits
+msgid ""
+"A manager can approve a price below the minimum or a discount above the "
+"customer limit."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.actions.act_window,help:axs_pos_retail.action_product_set
+msgid ""
+"A product set adds several products to the cart with one button, for example"
+" a starter kit."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_order__axs_approval_log
+msgid "Actions approved with the manager PIN on this order."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_note_preset__active
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set__active
+msgid "Active"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Add a product set"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Add products with a positive quantity."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.actions.act_window,help:axs_pos_retail.action_note_preset
+msgid "Add the notes cashiers use most"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Add the products to order from the vendor."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_line_discount
+msgid ""
+"Adds a Line Discount button: the cashier enters an amount taken off the "
+"selected line."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_product_sets
+msgid ""
+"Adds a Product Sets button that adds a predefined group of products in one "
+"step."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_rounding
+msgid "Adds a Round button that rounds the order total with a rounding line."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_signature
+msgid ""
+"Adds a Signature button on the payment screen. The signature is saved on the"
+" order."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_whatsapp
+msgid ""
+"Adds a WhatsApp button on the receipt screen that opens a message with the "
+"receipt summary."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_purchase
+msgid ""
+"Adds a button that turns the cart into a request for quotation for the "
+"selected vendor."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_list_view
+msgid "Adds a switch between the product grid and a compact product list."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_night_mode
+msgid "Adds a switch to a dark display. Each device remembers its choice."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_advance_payment
+msgid ""
+"Adds an Advance Payment button: the cashier records a payment of the "
+"customer in a journal."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_note_presets
+msgid ""
+"Adds an Order Note button with your note presets. The note is printed on the"
+" receipt."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "Advance Payment"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_advance_journal_ids
+msgid "Advance Payment Journals"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Advance payment at %s"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid ""
+"Advance payment journals must belong to the company of the point of sale."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Advance payment of %s (%s)"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Advance payments are not enabled on this point of sale."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "All points of sale"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "All the lines of this order are removed."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Amount"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.report_pos_analysis
+msgid "Amounts in"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_customer_max_discount
+msgid ""
+"Applies the maximum discount set on each customer (Point of Sale tab of the "
+"contact)."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_approve_clear
+msgid "Approve Clearing the Cart"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_approve_limits
+msgid "Approve Limit Overrides"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_approve_refund
+msgid "Approve Refunds"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_product_set_form
+msgid "Archived"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Ask a manager to set a PIN in the settings."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_session.py:0
+#, python-format
+msgid "Automatic closing failed: %s"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_product_set_ids
+msgid "Available Sets"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Average Order"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_manager_pin_hash
+msgid "Axs Manager Pin Hash"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_product_barcode__name
+msgid "Barcode"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Base"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Below the minimum price:"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Best sellers by amount"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Best sellers by quantity"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_block_expired
+msgid "Block Expired Lots"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_min_price
+msgid ""
+"Blocks payment when a product is sold below the minimum price set on the "
+"product."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_order_import_form
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_report_wizard_form
+#, python-format
+msgid "Cancel"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "Cart"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__axs_pos_report_wizard__report_type__cash
+msgid "Cash In and Out"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Cash moves"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Category"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Choose a rounding product in the settings of %s."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Choose an open session."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Choose at least one journal for advance payments."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_templates.xml:0
+#, python-format
+msgid "Clear"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "Clear Cart"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_clear_cart
+msgid "Clear Cart Button"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Clear the cart"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Clear the cart?"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_auto_close
+msgid "Close Sessions Automatically"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Closed"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_session.py:0
+#, python-format
+msgid "Closed automatically."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set__company_id
+msgid "Company"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_clear_confirm
+msgid "Confirm Before Clearing"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_purchase_confirm
+msgid "Confirm Purchase Orders"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model,name:axs_pos_retail.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Cost"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_purchase
+msgid "Create Purchase Orders"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Create a purchase order"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Create a request for quotation"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Create product sets in Point of Sale > Configuration."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.actions.act_window,help:axs_pos_retail.action_product_set
+msgid "Create your first product set"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_note_preset__create_uid
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_order_import__create_uid
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set__create_uid
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set_line__create_uid
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__create_uid
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_product_barcode__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Created from the point of sale %s."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_note_preset__create_date
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_order_import__create_date
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set__create_date
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set_line__create_date
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__create_date
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_product_barcode__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Customer"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_advance_payment
+msgid "Customer Advance Payments"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_customer_max_discount
+msgid "Customer Discount Limits"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_templates.xml:0
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_signature
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__axs_signature
+#, python-format
+msgid "Customer Signature"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Customer needed"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_default_partner_id
+msgid ""
+"Customer set on every new order, for example a walk-in customer. The cashier"
+" can still change it."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Customer signature"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:axs.pos.note.preset,name:axs_pos_retail.note_preset_collect
+msgid "Customer will collect later"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.report_pos_receipt
+msgid "Customer:"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "Customers"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Customers also take"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Date"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_default_partner_id
+msgid "Default Walk-in Customer"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:axs.pos.note.preset,name:axs_pos_retail.note_preset_deliver
+msgid "Deliver to the customer's address"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set__note
+msgid "Description"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Discount above the limit of the customer: %s"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "Display"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_note_preset__display_name
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_order_import__display_name
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set__display_name
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set_line__display_name
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__display_name
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_product_barcode__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "Documents and Payments"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__pos_config__axs_rounding_method__down
+msgid "Down"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Empty order"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Enter PIN"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Enter an amount between 0 and the line total."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_auto_close
+msgid ""
+"Every night, sessions opened on an earlier day are closed and posted. "
+"Counted cash is taken as expected. Sessions with unpaid orders are left "
+"open."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Expired lots"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_report_wizard_form
+msgid "Export to Excel"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_extra_barcodes
+#: model:ir.model.fields,field_description:axs_pos_retail.field_product_product__axs_barcode_ids
+#: model:ir.model.fields,field_description:axs_pos_retail.field_product_template__axs_barcode_ids
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.product_template_form_view_retail
+msgid "Extra Barcodes"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model,name:axs_pos_retail.model_axs_product_barcode
+msgid "Extra Product Barcode"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_order_import__file
+msgid "File"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_order_import__filename
+msgid "File Name"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_line_discount
+msgid "Fixed Line Discounts"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.actions.act_window,help:axs_pos_retail.action_note_preset
+msgid "For example \"Gift wrap\", \"Deliver after 5 pm\" or \"Customer will collect\"."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "For example: deposit for order 123"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__date_from
+msgid "From"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:axs.pos.note.preset,name:axs_pos_retail.note_preset_gift
+msgid "Gift wrap, please"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_res_partner__axs_pos_max_discount
+#: model:ir.model.fields,help:axs_pos_retail.field_res_users__axs_pos_max_discount
+msgid ""
+"Highest total discount this customer can get in the point of sale, as a "
+"percentage of the order. 0 means no limit."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_note_preset__id
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_order_import__id
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set__id
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set_line__id
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__id
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_product_barcode__id
+msgid "ID"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_order__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_order__message_has_error
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_order__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_order_import_form
+#, python-format
+msgid "Import"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_order_import__state
+msgid "Import As"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.actions.act_window,name:axs_pos_retail.action_order_import
+#: model:ir.ui.menu,name:axs_pos_retail.menu_order_import
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_order_import_form
+msgid "Import Orders"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model,name:axs_pos_retail.model_axs_pos_order_import
+msgid "Import Point of Sale Orders"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Import at most %s lines at a time."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Imported Orders"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Imported from %(file)s (rows %(rows)s)."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "In"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_show_code
+msgid "Internal Reference"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "International format, for example +971501234567"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Invoice"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__axs_pos_report_wizard__report_type__invoices
+msgid "Invoice Summary"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Invoiced orders"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_signature_required
+msgid "Invoiced orders cannot be validated without a signature."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "Invoiced orders need the signature of the customer."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Item"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_shortcuts
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_note_preset____last_update
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_order_import____last_update
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set____last_update
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set_line____last_update
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard____last_update
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_product_barcode____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_note_preset__write_uid
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_order_import__write_uid
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set__write_uid
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set_line__write_uid
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__write_uid
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_product_barcode__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_note_preset__write_date
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_order_import__write_date
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set__write_date
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set_line__write_date
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__write_date
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_product_barcode__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_axs_pos_report_wizard__config_ids
+msgid "Leave empty for all."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_product_set_ids
+msgid "Leave empty to offer every product set."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Limits exceeded"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "Line Discount"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Line discount amount (line total %s)"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Line discounts given"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "List / Grid"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.report_pos_receipt
+msgid "Logo"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "Lots and Sessions"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_block_expired
+msgid ""
+"Lots or serial numbers past their expiration date cannot be sold. Needs "
+"expiration dates on lots."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__message_main_attachment_id
+msgid "Main Attachment"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "Manager Approval"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__axs_approval_log
+msgid "Manager Approvals"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_manager_pin
+#, python-format
+msgid "Manager PIN"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Manager PIN needed"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Manager approval needed"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Margin"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Margin %"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Margin per product"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_res_partner__axs_pos_max_discount
+#: model:ir.model.fields,field_description:axs_pos_retail.field_res_users__axs_pos_max_discount
+msgid "Maximum POS Discount (%)"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Memo"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_product_product__axs_min_price
+#: model:ir.model.fields,field_description:axs_pos_retail.field_product_template__axs_min_price
+msgid "Minimum Sale Price"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_min_price
+msgid "Minimum Sale Prices"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Missing columns: %s. The first row must hold the column titles."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set__name
+msgid "Name"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_templates.xml:0
+#, python-format
+msgid "Name of the person signing"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__pos_config__axs_rounding_method__nearest
+msgid "Nearest"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Net total"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "Night Mode"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_night_mode
+msgid "Night Mode Switch"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "No category"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "No manager PIN is set for this point of sale."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "No product set"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "No session in this period"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "No tax"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Not approved"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_session.py:0
+#, python-format
+msgid "Not closed automatically: some orders are not paid yet."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__axs_pos_order_import__state__draft
+msgid "Not paid (draft)"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_note_preset__name
+#, python-format
+msgid "Note"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_order_form_retail
+msgid "Note and Signature"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_order__axs_note
+msgid "Note chosen or typed by the cashier, printed on the receipt."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "Notes and Signature"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.report_pos_analysis
+msgid "Nothing to show for this period."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid ""
+"Nothing was imported. Fix these lines and try again:\n"
+"%s"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_order__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_order__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_product_product__axs_suggested_product_ids
+#: model:ir.model.fields,help:axs_pos_retail.field_product_template__axs_suggested_product_ids
+msgid "Offered to the cashier when this product is added to an order."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Only point of sale managers can remove the PIN."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_axs_pos_order_import__session_id
+msgid "Open session the orders are added to."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Opened"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Opened by"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Order"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Order %s: invoiced orders need a customer."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__axs_note
+#, python-format
+msgid "Order Note"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.actions.act_window,name:axs_pos_retail.action_note_preset
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_note_presets
+#: model:ir.ui.menu,name:axs_pos_retail.menu_note_presets
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_note_preset_list
+msgid "Order Notes"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.actions.report,name:axs_pos_retail.action_report_pos_receipt
+msgid "Order Receipt"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_rounding
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "Order Rounding"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_rounding_method
+msgid "Order Rounding Method"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Order discounts and coupons"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Order note"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Orders"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Out"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_manager_pin_set
+msgid "PIN Set"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_manager_pin
+msgid ""
+"PIN a manager types to approve an action. Only a protected fingerprint of it"
+" is stored."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.product_template_form_view_retail
+msgid "POS Retail"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.actions.server,name:axs_pos_retail.cron_auto_close_sessions_ir_actions_server
+#: model:ir.cron,cron_name:axs_pos_retail.cron_auto_close_sessions
+msgid "POS Retail Suite: close sessions automatically"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__axs_pos_order_import__state__paid
+msgid "Paid"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__axs_pos_order_import__state__invoiced
+msgid "Paid and invoiced"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_axs_pos_order_import__state
+msgid ""
+"Paid orders are paid in full with the payment method of the file (or the "
+"first payment method of the session). Invoiced orders need a customer."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Payment"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Payment %s of %s recorded."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Payment Method"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Payment received in"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Payments"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__axs_pos_report_wizard__report_type__payments
+msgid "Payments by Method"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Payments by method"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_partner_form_retail
+msgid "Point of Sale"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model,name:axs_pos_retail.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model,name:axs_pos_retail.model_axs_pos_note_preset
+msgid "Point of Sale Order Note Preset"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model,name:axs_pos_retail.model_pos_order
+msgid "Point of Sale Orders"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model,name:axs_pos_retail.model_axs_pos_product_set
+msgid "Point of Sale Product Set"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model,name:axs_pos_retail.model_axs_pos_product_set_line
+msgid "Point of Sale Product Set Line"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model,name:axs_pos_retail.model_report_axs_pos_retail_report_pos_analysis
+msgid "Point of Sale Report"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model,name:axs_pos_retail.model_axs_pos_report_wizard
+msgid "Point of Sale Reports"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model,name:axs_pos_retail.model_pos_session
+msgid "Point of Sale Session"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Point of sale"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__config_ids
+msgid "Points of Sale"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.product_template_form_view_retail
+msgid "Prices"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_report_wizard_form
+msgid "Print PDF"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Printed on the receipt"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: model:ir.model,name:axs_pos_retail.model_product_template
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set_line__product_id
+#, python-format
+msgid "Product"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_list_view
+msgid "Product List View"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__axs_pos_report_wizard__report_type__profit
+msgid "Product Profitability"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__axs_pos_report_wizard__report_type__product_day
+msgid "Product Sales by Day"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_product_set_form
+msgid "Product Set"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#: model:ir.actions.act_window,name:axs_pos_retail.action_product_set
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_product_sets
+#: model:ir.ui.menu,name:axs_pos_retail.menu_product_sets
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_product_set_list
+#, python-format
+msgid "Product Sets"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_suggestions
+msgid "Product Suggestions"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_product_barcode__product_tmpl_id
+msgid "Product Template"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model,name:axs_pos_retail.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set__line_ids
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "Products"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_extra_barcodes
+msgid ""
+"Products can be scanned with any of the extra barcodes set on the product."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set__product_count
+msgid "Products in Set"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Products sold per day"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "Purchase Order"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Purchase document %s created."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Purchase orders are not enabled on this point of sale."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_lists.py:0
+#, python-format
+msgid "Quantities in a product set must be above zero."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set_line__qty
+#, python-format
+msgid "Quantity"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid ""
+"Reading Excel files needs the openpyxl library. Use a CSV file instead."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Reason"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Received at the point of sale %(pos)s by %(user)s."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "Refund"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Refunded"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Refunds"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "Remove PIN"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Remove the note"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__report_type
+msgid "Report"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_order_import__result
+msgid "Result"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.actions.report,name:axs_pos_retail.action_report_pos_analysis
+msgid "Retail Report"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.actions.act_window,name:axs_pos_retail.action_report_wizard
+#: model:ir.ui.menu,name:axs_pos_retail.menu_retail_reports
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_report_wizard_form
+msgid "Retail Reports"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "Retail Suite"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_rounding_step
+msgid "Round To"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "Round Total"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:product.template,name:axs_pos_retail.product_rounding_product_template
+msgid "Rounding"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_rounding_product_id
+msgid "Rounding Product"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Row %(row)s: no customer %(name)s."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Row %(row)s: no product %(product)s."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Row %(row)s: the session has no payment method %(name)s."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Row %s: quantity, price and discount must be numbers."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Row %s: the date is not valid. Use YYYY-MM-DD or YYYY-MM-DD HH:MM:SS."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Row %s: the discount must be between 0 and 100."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Row %s: the order reference is empty."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Row %s: the quantity is zero."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__limit
+msgid "Rows in Top Reports"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_order_import_form
+msgid ""
+"Rows with the same Order value become one order. Products are found by\n"
+"                                internal reference, barcode, extra barcode or name."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Sales (taxes incl.)"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Sales (untaxed)"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__axs_pos_report_wizard__report_type__category
+msgid "Sales by Product Category"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__axs_pos_report_wizard__report_type__salesperson
+msgid "Sales by Salesperson"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Sales by category"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Sales by product category"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Sales by salesperson"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Salesperson"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "Save Signature"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Select a line"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Select the customer who pays first."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Select the customer who pays."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Select the product line to discount."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Select the vendor as the customer of the order first."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Select the vendor before creating a purchase order."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_whatsapp
+msgid "Send Receipts by WhatsApp"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_note_preset__sequence
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set__sequence
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.report_pos_receipt
+msgid "Served by"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_order_import__session_id
+#, python-format
+msgid "Session"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Session %s"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__session_ids
+msgid "Sessions"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_product_set_line__set_id
+msgid "Set"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Share"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "Shortcuts"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Show at least one row."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_show_code
+msgid ""
+"Shows the internal reference of products on the product cards, in the cart "
+"and on receipts."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_show_volume
+msgid "Shows the total volume of the order."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_show_weight
+msgid "Shows the total weight of the order."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.report_pos_receipt
+#, python-format
+msgid "Signature"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_signature_required
+msgid "Signature Required for Invoices"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "Signature needed"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_signature_receipt
+msgid "Signature on Receipt"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_templates.xml:0
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.report_pos_receipt
+#, python-format
+msgid "Signed"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__axs_signed_by
+msgid "Signed By"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Signed by"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Some products of the order no longer exist."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Some products were not added"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Still open"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_product_product__axs_suggested_product_ids
+#: model:ir.model.fields,field_description:axs_pos_retail.field_product_template__axs_suggested_product_ids
+msgid "Suggested in Point of Sale"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.product_template_form_view_retail
+msgid "Suggestions"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Tax Amount"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.report_pos_receipt
+msgid "Tax ID:"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.report_pos_receipt
+#, python-format
+msgid "Taxes"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "The amount must be above zero."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/product.py:0
+#, python-format
+msgid "The barcode %(code)s is already the main barcode of %(product)s."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "The file is empty."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "The manager PIN must have 4 to 12 digits."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/res_partner.py:0
+#, python-format
+msgid "The maximum discount must be between 0 and 100%."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/product.py:0
+#, python-format
+msgid "The minimum sale price cannot be negative."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_product_product__axs_min_price
+#: model:ir.model.fields,help:axs_pos_retail.field_product_template__axs_min_price
+msgid ""
+"The point of sale refuses a lower unit price unless a manager approves it. 0"
+" means no minimum."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid ""
+"The products of the cart are ordered from %s. The cart is then cleared."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "The rounding amount must be above zero."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "The start date must be before the end date."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "The total is already rounded."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_rounding_step
+msgid ""
+"The total is rounded to a multiple of this amount, for example 0.05, 1 or "
+"50."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "These products cannot be purchased: %s"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.constraint,message:axs_pos_retail.constraint_axs_product_barcode_name_uniq
+msgid "This barcode is already used by another product."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "This file is not a valid Excel file."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "This journal cannot be used for advance payments here."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__date_to
+msgid "To"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Too many wrong PINs. Try again in a few minutes."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__axs_pos_report_wizard__report_type__top_customers
+msgid "Top Customers"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__axs_pos_report_wizard__report_type__top_products
+msgid "Top Products"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Top customers"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.report_pos_receipt
+#, python-format
+msgid "Total"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_show_volume
+msgid "Total Volume"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_show_weight
+msgid "Total Weight"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Total volume"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Total weight"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Type"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Unknown"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Untaxed"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__pos_config__axs_rounding_method__up
+msgid "Up"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "Use a .csv or .xlsx file."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Use a separate product for rounding."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/report_wizard.py:0
+#, python-format
+msgid "Value"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_product_barcode__product_id
+msgid "Variant"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Vendor needed"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_order__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_order__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_templates.xml:0
+#, python-format
+msgid "WhatsApp"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_pos_config__axs_whatsapp_message
+msgid "WhatsApp Message"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "WhatsApp number"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_pos_config__axs_suggestions
+msgid ""
+"When a product is added, offers the suggested products set on its product "
+"form."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Write a note..."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/models/pos_config.py:0
+#, python-format
+msgid "Wrong PIN."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_models.js:0
+#, python-format
+msgid "Wrong amount"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__xlsx_file
+msgid "Xlsx File"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,field_description:axs_pos_retail.field_axs_pos_report_wizard__xlsx_name
+msgid "Xlsx Name"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_pos_config_suite_form_retail
+msgid "You can use {customer}, {company}, {order} and {total} in the message."
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields.selection,name:axs_pos_retail.selection__axs_pos_report_wizard__report_type__z
+msgid "Z Report (session summary)"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model:ir.model.fields,help:axs_pos_retail.field_axs_pos_report_wizard__session_ids
+msgid ""
+"Z report: the sessions to print. Leave empty for the sessions opened in the "
+"period."
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-python
+#: code:addons/axs_pos_retail/wizard/order_import.py:0
+#, python-format
+msgid "a file"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.report_pos_receipt
+#, python-format
+msgid "by"
+msgstr ""
+
+#. module: axs_pos_retail
+#. odoo-javascript
+#: code:addons/axs_pos_retail/static/src/app/axs_retail_components.js:0
+#, python-format
+msgid "customer"
+msgstr ""
+
+#. module: axs_pos_retail
+#: model_terms:ir.ui.view,arch_db:axs_pos_retail.view_product_set_form
+msgid "e.g. School Starter Kit"
+msgstr ""

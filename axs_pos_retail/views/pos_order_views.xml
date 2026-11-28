@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_order_form_retail" model="ir.ui.view">
+        <field name="name">pos.order.axs.retail.form</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Note and Signature" name="axs_retail" attrs="{'invisible': ['&amp;', '&amp;', ('axs_note', '=', False), ('axs_signature', '=', False), ('axs_approval_log', '=', False)]}">
+                    <group>
+                        <group>
+                            <field name="axs_note"/>
+                            <field name="axs_signed_by" attrs="{'invisible': [('axs_signature', '=', False)]}"/>
+                            <field name="axs_signature" widget="image" readonly="1"
+                                   options="{'size': [300, 120]}" attrs="{'invisible': [('axs_signature', '=', False)]}"/>
+                        </group>
+                        <group>
+                            <field name="axs_approval_log" attrs="{'invisible': [('axs_approval_log', '=', False)]}"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_set_list" model="ir.ui.view">
+        <field name="name">axs.pos.product.set.list</field>
+        <field name="model">axs.pos.product.set</field>
+        <field name="arch" type="xml">
+            <tree string="Product Sets">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="product_count"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_product_set_form" model="ir.ui.view">
+        <field name="name">axs.pos.product.set.form</field>
+        <field name="model">axs.pos.product.set</field>
+        <field name="arch" type="xml">
+            <form string="Product Set">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '!=', False)]}"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. School Starter Kit"/></h1>
+                    </div>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="note"/>
+                    </group>
+                    <field name="line_ids">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="product_id"/>
+                            <field name="qty"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_product_set" model="ir.actions.act_window">
+        <field name="name">Product Sets</field>
+        <field name="res_model">axs.pos.product.set</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first product set</p>
+            <p>A product set adds several products to the cart with one button, for example a starter kit.</p>
+        </field>
+    </record>
+
+    <record id="view_note_preset_list" model="ir.ui.view">
+        <field name="name">axs.pos.note.preset.list</field>
+        <field name="model">axs.pos.note.preset</field>
+        <field name="arch" type="xml">
+            <tree string="Order Notes" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_note_preset" model="ir.actions.act_window">
+        <field name="name">Order Notes</field>
+        <field name="res_model">axs.pos.note.preset</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the notes cashiers use most</p>
+            <p>For example "Gift wrap", "Deliver after 5 pm" or "Customer will collect".</p>
+        </field>
+    </record>
+</odoo>
