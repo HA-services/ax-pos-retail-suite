@@ -1,0 +1,7 @@
+from . import compat
+from . import pos_config
+from . import pos_lists
+from . import product
+from . import res_partner
+from . import pos_order
+from . import pos_session

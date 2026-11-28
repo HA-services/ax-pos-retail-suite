@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_set_user,axs.pos.product.set user,model_axs_pos_product_set,point_of_sale.group_pos_user,1,0,0,0
+access_product_set_manager,axs.pos.product.set manager,model_axs_pos_product_set,point_of_sale.group_pos_manager,1,1,1,1
+access_product_set_line_user,axs.pos.product.set.line user,model_axs_pos_product_set_line,point_of_sale.group_pos_user,1,0,0,0
+access_product_set_line_manager,axs.pos.product.set.line manager,model_axs_pos_product_set_line,point_of_sale.group_pos_manager,1,1,1,1
+access_note_preset_user,axs.pos.note.preset user,model_axs_pos_note_preset,point_of_sale.group_pos_user,1,0,0,0
+access_note_preset_manager,axs.pos.note.preset manager,model_axs_pos_note_preset,point_of_sale.group_pos_manager,1,1,1,1
+access_product_barcode_user,axs.product.barcode user,model_axs_product_barcode,base.group_user,1,0,0,0
+access_product_barcode_pos_user,axs.product.barcode pos user,model_axs_product_barcode,point_of_sale.group_pos_user,1,0,0,0
+access_product_barcode_pos_manager,axs.product.barcode pos manager,model_axs_product_barcode,point_of_sale.group_pos_manager,1,1,1,1
+access_product_barcode_sale_manager,axs.product.barcode sales manager,model_axs_product_barcode,sales_team.group_sale_manager,1,1,1,1
+access_product_barcode_stock_manager,axs.product.barcode stock manager,model_axs_product_barcode,stock.group_stock_manager,1,1,1,1
+access_order_import,axs.pos.order.import manager,model_axs_pos_order_import,point_of_sale.group_pos_manager,1,1,1,1
+access_report_wizard,axs.pos.report.wizard manager,model_axs_pos_report_wizard,point_of_sale.group_pos_manager,1,1,1,1

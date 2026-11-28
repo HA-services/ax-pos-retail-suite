@@ -1,0 +1,75 @@
+// POS Retail Suite (Odoo 18)
+.axs-product-code {
+    font-size: 0.7rem;
+    line-height: 1.2;
+}
+
+.axs-signature-canvas {
+    touch-action: none;
+    cursor: crosshair;
+    max-height: 40vh;
+}
+
+// compact product list: one product per row
+body.axs-list-view .product-list:not(.category-list) {
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: 3.5rem;
+
+    article.product {
+        flex-direction: row !important;
+        align-items: center !important;
+        height: 3.5rem !important;
+        overflow: hidden;
+
+        .product-img {
+            flex: 0 0 3rem;
+            width: 3rem !important;
+            height: 3rem !important;
+            margin: 0 0.5rem 0 1.75rem;
+            img {
+                width: 3rem !important;
+                height: 3rem !important;
+                object-fit: cover;
+            }
+        }
+        .axs-product-code {
+            flex: 0 0 7rem;
+            padding-top: 0 !important;
+        }
+        .product-content {
+            flex-grow: 1;
+            align-items: center;
+            height: auto !important;
+        }
+        .product-name {
+            margin: 0 !important;
+            height: auto !important;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+        .product-information-tag {
+            display: none;
+        }
+    }
+}
+
+// night mode: dark display with readable colours and true-colour pictures
+body.axs-night .pos {
+    filter: invert(0.9) hue-rotate(180deg);
+    background: #fff;
+
+    img,
+    .product-img,
+    canvas {
+        filter: invert(1) hue-rotate(180deg);
+    }
+}
+body.axs-night .modal-content,
+body.axs-night .o_dialog .modal-content {
+    filter: invert(0.9) hue-rotate(180deg);
+
+    img,
+    canvas {
+        filter: invert(1) hue-rotate(180deg);
+    }
+}

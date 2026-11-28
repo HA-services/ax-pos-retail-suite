@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="axs_pos_retail.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='props.showRemainingButtons']/div" position="inside">
+            <button t-if="pos.config.axs_line_discount" class="axs-line-discount-button" t-att-class="buttonClass"
+                    t-on-click="() => this.pos.axsLineDiscount()">
+                <i class="fa fa-tag me-1"/>Line Discount
+            </button>
+            <button t-if="pos.config.axs_rounding and pos.config.axs_rounding_product_id" class="axs-round-button"
+                    t-att-class="buttonClass" t-on-click="() => this.pos.axsRound()">
+                <i class="fa fa-adjust me-1"/>Round Total
+            </button>
+            <button t-if="pos.config.axs_product_sets" class="axs-sets-button" t-att-class="buttonClass"
+                    t-on-click="() => this.pos.axsChooseSet()">
+                <i class="fa fa-cubes me-1"/>Product Sets
+            </button>
+            <button t-if="pos.config.axs_note_presets" class="axs-note-button" t-att-class="buttonClass"
+                    t-on-click="() => this.pos.axsOrderNote()">
+                <i class="fa fa-comment-o me-1"/>Order Note
+            </button>
+            <button t-if="pos.config.axs_purchase" class="axs-purchase-button" t-att-class="buttonClass"
+                    t-att-disabled="pos.get_order()?.is_empty()" t-on-click="() => this.pos.axsCreatePurchase()">
+                <i class="fa fa-truck me-1"/>Purchase Order
+            </button>
+            <button t-if="pos.config.axs_advance_payment" class="axs-advance-button" t-att-class="buttonClass"
+                    t-on-click="() => this.pos.axsAdvancePayment()">
+                <i class="fa fa-money me-1"/>Advance Payment
+            </button>
+            <button t-if="pos.config.axs_clear_cart" class="axs-clear-button" t-att-class="buttonClass"
+                    t-att-disabled="pos.get_order()?.is_empty()" t-on-click="() => this.pos.axsClearCart()">
+                <i class="fa fa-eraser me-1"/>Clear Cart
+            </button>
+            <button t-if="pos.config.axs_list_view" class="axs-list-button" t-att-class="buttonClass"
+                    t-on-click="() => this.pos.axsToggleList()">
+                <i class="fa fa-list me-1"/>List / Grid
+            </button>
+            <button t-if="pos.config.axs_night_mode" class="axs-night-button" t-att-class="buttonClass"
+                    t-on-click="() => this.pos.axsToggleNight()">
+                <i class="fa fa-moon-o me-1"/>Night Mode
+            </button>
+            <button t-if="pos.config.axs_shortcuts" class="axs-shortcuts-button" t-att-class="buttonClass"
+                    t-on-click="() => this.pos.axsShowShortcuts()">
+                <i class="fa fa-keyboard-o me-1"/>Shortcuts
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="axs_pos_retail.ProductScreen" t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <xpath expr="//ProductCard" position="attributes">
+            <attribute name="axsCode">pos.config.axs_show_code and product.default_code or undefined</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="axs_pos_retail.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('product-content')]" position="before">
+            <span t-if="props.axsCode" class="axs-product-code px-2 pt-1 text-muted small text-truncate" t-esc="props.axsCode"/>
+        </xpath>
+    </t>
+
+    <t t-name="axs_pos_retail.OrderSummary" t-inherit="point_of_sale.OrderSummary" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='details']" position="inside">
+            <t t-set="axsWv" t-value="pos.axsRetail ? pos.axsWeightVolumeLabel(currentOrder) : ''"/>
+            <div t-if="axsWv or currentOrder.axs_note or currentOrder.axs_signature"
+                 class="axs-order-info d-flex flex-wrap gap-2 px-3 py-2 small text-muted">
+                <span t-if="axsWv" class="axs-weight-volume"><i class="fa fa-balance-scale me-1"/><t t-esc="axsWv"/></span>
+                <span t-if="currentOrder.axs_note" class="axs-order-note"><i class="fa fa-comment-o me-1"/><t t-esc="currentOrder.axs_note"/></span>
+                <span t-if="currentOrder.axs_signature" class="axs-signed text-success"><i class="fa fa-check me-1"/>Signed</span>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="axs_pos_retail.PaymentScreenButtons" t-inherit="point_of_sale.PaymentScreenButtons" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('payment-buttons')]" position="inside">
+            <button t-if="pos.config.axs_signature" class="button axs-signature-button btn btn-light btn-lg lh-lg w-100"
+                    t-att-class="{ 'highlight text-action': currentOrder.axs_signature }" t-on-click="() => this.pos.axsSign()">
+                <i class="fa fa-pencil me-2"/>
+                <t t-if="currentOrder.axs_signature">Signed<t t-if="currentOrder.axs_signed_by"> by <t t-esc="currentOrder.axs_signed_by"/></t></t>
+                <t t-else="">Customer Signature</t>
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="axs_pos_retail.ReceiptScreen" t-inherit="point_of_sale.ReceiptScreen" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('sending-receipt-management')]" position="inside">
+            <button t-if="pos.config.axs_whatsapp" class="btn btn-lg btn-success axs-whatsapp-button py-3 px-4"
+                    t-on-click="() => this.axsSendWhatsapp()">
+                <i class="fa fa-whatsapp me-1"/>WhatsApp
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="axs_pos_retail.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('before-footer')]" position="before">
+            <t t-set="axsR" t-value="props.data.axsRetail"/>
+            <div t-if="axsR and axsR.weight" class="axs-receipt-weight d-flex">
+                <span t-esc="axsR.labelWeight"/><span class="ms-auto" t-esc="axsR.weight"/>
+            </div>
+            <div t-if="axsR and axsR.volume" class="axs-receipt-volume d-flex">
+                <span t-esc="axsR.labelVolume"/><span class="ms-auto" t-esc="axsR.volume"/>
+            </div>
+            <div t-if="axsR and axsR.note" class="axs-receipt-note mt-2">
+                <b t-esc="axsR.labelNote"/>: <span t-esc="axsR.note"/>
+            </div>
+            <div t-if="axsR and axsR.signature" class="axs-receipt-signature text-center mt-2">
+                <img t-att-src="axsR.signature" alt="Signature" style="max-width: 70%; max-height: 80px;"/>
+                <div t-if="axsR.signedBy"><t t-esc="axsR.labelSigned"/> <t t-esc="axsR.signedBy"/></div>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="axs_pos_retail.SignatureDialog">
+        <Dialog title="props.title" size="'md'">
+            <div class="axs-signature-dialog d-flex flex-column gap-2">
+                <canvas t-ref="canvas" width="560" height="200" class="axs-signature-canvas border rounded w-100 bg-white"/>
+                <div class="d-flex gap-2 align-items-center">
+                    <input type="text" class="form-control axs-signature-name" placeholder="Name of the person signing"
+                           t-model="state.name"/>
+                    <button class="btn btn-secondary" t-on-click="() => this.clear()">Clear</button>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary btn-lg" t-att-disabled="state.empty" t-on-click="() => this.confirm()">Save Signature</button>
+                <button class="btn btn-secondary btn-lg" t-on-click="() => this.props.close()">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

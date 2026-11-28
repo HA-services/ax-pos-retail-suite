@@ -1,0 +1,517 @@
+/** @odoo-module */
+import { _t } from "@web/core/l10n/translation";
+import { patch } from "@web/core/utils/patch";
+import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
+import { PosStore } from "@point_of_sale/app/store/pos_store";
+import { NumberPopup } from "@point_of_sale/app/utils/input_popups/number_popup";
+import { SelectionPopup } from "@point_of_sale/app/utils/input_popups/selection_popup";
+import { TextInputPopup } from "@point_of_sale/app/utils/input_popups/text_input_popup";
+import { makeAwaitable, ask } from "@point_of_sale/app/store/make_awaitable_dialog";
+import {
+    EMPTY_RETAIL_DATA,
+    STORAGE_LIST,
+    STORAGE_NIGHT,
+    SHORTCUTS,
+    applyBodyClass,
+    dialogOpen,
+    fixedToPercent,
+    isTyping,
+    limitProblems,
+    readFlag,
+    roundingDelta,
+    shortcutOf,
+    writeFlag,
+} from "@axs_pos_retail/retail_core";
+import { AxsSignatureDialog } from "@axs_pos_retail/app/axs_signature_dialog";
+
+patch(PosStore.prototype, {
+    async afterProcessServerData() {
+        const res = await super.afterProcessServerData(...arguments);
+        this.axsRetail = { ...EMPTY_RETAIL_DATA };
+        try {
+            this.axsRetail = {
+                ...EMPTY_RETAIL_DATA,
+                ...(await this.data.call("pos.config", "axs_retail_data", [[this.config.id]])),
+            };
+        } catch {
+            // offline start: the retail data comes with the next reload
+        }
+        this.config.axsRetailData = this.axsRetail;
+        applyBodyClass("axs-night", this.config.axs_night_mode && readFlag(STORAGE_NIGHT));
+        applyBodyClass("axs-list-view", this.config.axs_list_view && readFlag(STORAGE_LIST));
+        if (this.config.axs_shortcuts) {
+            this.axsKeyHandler = (event) => this.axsOnKey(event);
+            window.addEventListener("keydown", this.axsKeyHandler);
+        }
+        return res;
+    },
+    destroy() {
+        if (this.axsKeyHandler) {
+            window.removeEventListener("keydown", this.axsKeyHandler);
+        }
+        return super.destroy?.(...arguments);
+    },
+
+    // ------------------------------------------------------------------ helpers
+    axsAlert(title, body) {
+        this.dialog.add(AlertDialog, { title, body });
+    },
+    axsFormat(amount) {
+        return this.env.utils.formatCurrency(amount);
+    },
+    axsProduct(id) {
+        return this.models["product.product"].get(id);
+    },
+    axsIsReductionLine(line) {
+        const ids = [
+            this.config.axs_discount_product_id?.id,
+            this.config.axs_coupon_product_id?.id,
+            this.config.axs_rounding_product_id?.id,
+        ];
+        return Boolean(line.axs_coupon_code) || ids.includes(line.product_id?.id);
+    },
+    axsIsRoundingLine(line) {
+        return line.product_id?.id === this.config.axs_rounding_product_id?.id;
+    },
+    /** Ask for the manager PIN. Resolves to true when it is right. */
+    async axsAskManager(reason) {
+        if (!this.axsRetail.has_pin) {
+            this.axsAlert(_t("Manager approval needed"), _t("Ask a manager to set a PIN in the settings."));
+            return false;
+        }
+        const pin = await makeAwaitable(this.dialog, NumberPopup, {
+            title: _t("Manager PIN"),
+            subtitle: reason,
+            formatDisplayedValue: (value) => "•".repeat(String(value || "").length),
+            placeholder: "••••",
+        });
+        if (!pin) {
+            return false;
+        }
+        const result = await this.data.call("pos.config", "axs_check_manager_pin", [
+            [this.config.id],
+            String(pin),
+            reason,
+        ]);
+        if (!result.ok) {
+            this.axsAlert(_t("Not approved"), result.message);
+            return false;
+        }
+        const order = this.get_order();
+        if (order) {
+            const stamp = new Date().toLocaleString();
+            order.axs_approval_log = [order.axs_approval_log, `${stamp}: ${reason}`].filter(Boolean).join("\n");
+        }
+        return true;
+    },
+
+    // ------------------------------------------------------------------ default customer
+    add_new_order() {
+        const order = super.add_new_order(...arguments);
+        const partner = this.config.axs_default_partner_id;
+        if (order && partner && !order.get_partner()) {
+            order.set_partner(partner);
+        }
+        return order;
+    },
+
+    // ------------------------------------------------------------------ cart actions
+    async axsClearCart() {
+        const order = this.get_order();
+        if (!order || order.is_empty()) {
+            return;
+        }
+        if (this.config.axs_clear_confirm) {
+            const ok = await ask(this.dialog, {
+                title: _t("Clear the cart?"),
+                body: _t("All the lines of this order are removed."),
+            });
+            if (!ok) {
+                return;
+            }
+        }
+        if (this.config.axs_approve_clear && !(await this.axsAskManager(_t("Clear the cart")))) {
+            return;
+        }
+        for (const line of [...order.get_orderlines()]) {
+            order.removeOrderline(line);
+        }
+    },
+    async axsLineDiscount() {
+        const order = this.get_order();
+        const line = order?.get_selected_orderline();
+        if (!line || this.axsIsReductionLine(line)) {
+            this.axsAlert(_t("Select a line"), _t("Select the product line to discount."));
+            return;
+        }
+        const lineTotal = line.get_unit_price() * line.get_quantity();
+        const value = await makeAwaitable(this.dialog, NumberPopup, {
+            title: _t("Line discount amount"),
+            subtitle: _t("%(product)s, line total %(total)s", {
+                product: line.get_full_product_name(),
+                total: this.axsFormat(lineTotal),
+            }),
+            startingValue: "",
+        });
+        if (value === undefined || value === null || value === "") {
+            return;
+        }
+        const amount = this.env.utils.parseValidFloat(String(value));
+        if (!(amount > 0) || amount > lineTotal + 1e-9) {
+            this.axsAlert(_t("Wrong amount"), _t("Enter an amount between 0 and the line total."));
+            return;
+        }
+        line.set_discount(fixedToPercent(amount, lineTotal));
+    },
+    async axsRound() {
+        const order = this.get_order();
+        const product = this.config.axs_rounding_product_id;
+        if (!order || !product) {
+            return;
+        }
+        for (const line of order.get_orderlines().filter((l) => this.axsIsRoundingLine(l))) {
+            order.removeOrderline(line);
+        }
+        const total = order.get_total_with_tax();
+        const delta = roundingDelta(total, this.config.axs_rounding_step, this.config.axs_rounding_method);
+        if (Math.abs(delta) < 0.000001) {
+            this.notification.add(_t("The total is already rounded."), { type: "info" });
+            return;
+        }
+        await this.addLineToOrder(
+            { product_id: product, qty: 1, price_unit: delta, tax_ids: [] },
+            order,
+            { merge: false },
+            false
+        );
+    },
+    async axsChooseSet() {
+        const sets = this.axsRetail.sets || [];
+        if (!sets.length) {
+            this.axsAlert(_t("No product set"), _t("Create product sets in Point of Sale > Configuration."));
+            return;
+        }
+        const chosen = await makeAwaitable(this.dialog, SelectionPopup, {
+            title: _t("Add a product set"),
+            list: sets.map((s) => ({ id: s.id, label: s.name, item: s })),
+        });
+        if (chosen) {
+            await this.axsAddSet(chosen);
+        }
+    },
+    async axsAddSet(productSet) {
+        const order = this.get_order();
+        const missing = [];
+        this.axsSkipSuggestions = true;
+        try {
+            for (const item of productSet.lines) {
+                const product = this.axsProduct(item.product_id);
+                if (!product) {
+                    missing.push(item.product_id);
+                    continue;
+                }
+                await this.addLineToOrder({ product_id: product, qty: item.qty }, order, {}, false);
+            }
+        } finally {
+            this.axsSkipSuggestions = false;
+        }
+        if (missing.length) {
+            this.axsAlert(
+                _t("Some products were not added"),
+                _t("%s products of the set are not sold in this point of sale.", missing.length)
+            );
+        }
+    },
+    async axsOrderNote() {
+        const order = this.get_order();
+        if (!order) {
+            return;
+        }
+        const notes = this.axsRetail.notes || [];
+        let note = null;
+        if (notes.length) {
+            const chosen = await makeAwaitable(this.dialog, SelectionPopup, {
+                title: _t("Order note"),
+                list: [
+                    ...notes.map((n) => ({ id: n.id, label: n.name, item: n.name })),
+                    { id: 0, label: _t("Write a note..."), item: "__custom__" },
+                    { id: -1, label: _t("Remove the note"), item: "__remove__" },
+                ],
+            });
+            if (!chosen) {
+                return;
+            }
+            note = chosen;
+        }
+        if (note === "__remove__") {
+            order.axs_note = "";
+            return;
+        }
+        if (note === null || note === "__custom__") {
+            note = await makeAwaitable(this.dialog, TextInputPopup, {
+                title: _t("Order note"),
+                startingValue: order.axs_note || "",
+                placeholder: _t("Printed on the receipt"),
+            });
+            if (note === undefined || note === null) {
+                return;
+            }
+        }
+        order.axs_note = String(note).trim();
+    },
+    async axsSign() {
+        const order = this.get_order();
+        const result = await makeAwaitable(this.dialog, AxsSignatureDialog, {
+            title: _t("Customer signature"),
+            name: order.axs_signed_by || order.get_partner()?.name || "",
+        });
+        if (result) {
+            order.axs_signature = result.signature;
+            order.axs_signed_by = result.name;
+        }
+    },
+    async axsCreatePurchase() {
+        const order = this.get_order();
+        const partner = order?.get_partner();
+        if (!partner) {
+            this.axsAlert(_t("Vendor needed"), _t("Select the vendor as the customer of the order first."));
+            return;
+        }
+        const lines = order
+            .get_orderlines()
+            .filter((line) => !this.axsIsReductionLine(line) && line.get_quantity() > 0)
+            .map((line) => ({ product_id: line.product_id.id, qty: line.get_quantity() }));
+        if (!lines.length) {
+            this.axsAlert(_t("Empty order"), _t("Add the products to order from the vendor."));
+            return;
+        }
+        const ok = await ask(this.dialog, {
+            title: this.config.axs_purchase_confirm ? _t("Create a purchase order") : _t("Create a request for quotation"),
+            body: _t("The products of the cart are ordered from %s. The cart is then cleared.", partner.name),
+        });
+        if (!ok) {
+            return;
+        }
+        const result = await this.data.call("pos.config", "axs_create_purchase_order", [
+            [this.config.id],
+            { partner_id: partner.id, lines },
+        ]);
+        this.removeOrder(order, false);
+        this.add_new_order();
+        this.notification.add(_t("Purchase document %s created.", result.name), { type: "success" });
+    },
+    async axsAdvancePayment() {
+        const partner = this.get_order()?.get_partner();
+        if (!partner) {
+            this.axsAlert(_t("Customer needed"), _t("Select the customer who pays first."));
+            return;
+        }
+        const journals = this.axsRetail.journals || [];
+        if (!journals.length) {
+            return;
+        }
+        let journal = journals[0];
+        if (journals.length > 1) {
+            journal = await makeAwaitable(this.dialog, SelectionPopup, {
+                title: _t("Payment received in"),
+                list: journals.map((j) => ({ id: j.id, label: j.name, item: j })),
+            });
+            if (!journal) {
+                return;
+            }
+        }
+        const amount = await makeAwaitable(this.dialog, NumberPopup, {
+            title: _t("Advance payment of %s", partner.name),
+            subtitle: journal.name,
+            startingValue: "",
+        });
+        if (!amount) {
+            return;
+        }
+        const memo = await makeAwaitable(this.dialog, TextInputPopup, {
+            title: _t("Memo"),
+            placeholder: _t("For example: deposit for order 123"),
+        });
+        if (memo === undefined || memo === null) {
+            return;
+        }
+        const result = await this.data.call("pos.config", "axs_register_advance", [
+            [this.config.id],
+            {
+                partner_id: partner.id,
+                journal_id: journal.id,
+                amount: this.env.utils.parseValidFloat(String(amount)),
+                memo,
+            },
+        ]);
+        this.notification.add(
+            _t("Payment %(name)s of %(amount)s recorded.", {
+                name: result.name,
+                amount: this.axsFormat(result.amount),
+            }),
+            { type: "success" }
+        );
+    },
+    axsToggleNight() {
+        const on = !document.body.classList.contains("axs-night");
+        applyBodyClass("axs-night", on);
+        writeFlag(STORAGE_NIGHT, on);
+    },
+    axsToggleList() {
+        const on = !document.body.classList.contains("axs-list-view");
+        applyBodyClass("axs-list-view", on);
+        writeFlag(STORAGE_LIST, on);
+    },
+    axsShowShortcuts() {
+        this.axsAlert(
+            _t("Keyboard shortcuts"),
+            SHORTCUTS.map((s) => `${s.key}: ${_t(s.label)}`).join("\n")
+        );
+    },
+    async axsOnKey(event) {
+        if (isTyping(event) || dialogOpen() || this.mainScreen?.component?.name !== "ProductScreen") {
+            return;
+        }
+        const shortcut = SHORTCUTS.find((s) => s.key === shortcutOf(event));
+        if (!shortcut) {
+            return;
+        }
+        event.preventDefault();
+        const actions = {
+            customer: () => this.selectPartner(),
+            search: () => document.querySelector(".pos-search-bar input, .search-bar-container input")?.focus(),
+            lineDiscount: () => this.config.axs_line_discount && this.axsLineDiscount(),
+            note: () => this.config.axs_note_presets && this.axsOrderNote(),
+            sets: () => this.config.axs_product_sets && this.axsChooseSet(),
+            round: () => this.config.axs_rounding && this.axsRound(),
+            pay: () => this.get_order() && !this.get_order().is_empty() && this.pay(),
+            newOrder: () => this.add_new_order(),
+            clear: () => this.config.axs_clear_cart && this.axsClearCart(),
+            help: () => this.axsShowShortcuts(),
+        };
+        await actions[shortcut.action]?.();
+    },
+
+    // ------------------------------------------------------------------ barcodes and suggestions
+    axsProductOfBarcode(code) {
+        if (!this.config.axs_extra_barcodes) {
+            return null;
+        }
+        const id = this.axsRetail.barcodes[code];
+        return id ? this.axsProduct(id) : null;
+    },
+    async addLineToOrder(vals, order, opts = {}, configure = true) {
+        const line = await super.addLineToOrder(...arguments);
+        const product = line?.product_id || vals.product_id;
+        if (
+            line &&
+            this.config.axs_suggestions &&
+            !this.axsSkipSuggestions &&
+            product &&
+            !(vals.qty < 0) &&
+            this.axsRetail.suggestions[product.id]
+        ) {
+            const suggested = this.axsRetail.suggestions[product.id]
+                .map((id) => this.axsProduct(id))
+                .filter(Boolean);
+            if (suggested.length) {
+                const chosen = await makeAwaitable(this.dialog, SelectionPopup, {
+                    title: _t("Customers also take"),
+                    list: suggested.map((p) => ({
+                        id: p.id,
+                        label: `${p.display_name}  ${this.axsFormat(p.get_price(order?.pricelist_id || this.config.pricelist_id, 1))}`,
+                        item: p,
+                    })),
+                });
+                if (chosen) {
+                    this.axsSkipSuggestions = true;
+                    try {
+                        await super.addLineToOrder({ product_id: chosen, qty: 1 }, order || this.get_order(), {}, false);
+                    } finally {
+                        this.axsSkipSuggestions = false;
+                    }
+                }
+            }
+        }
+        return line;
+    },
+
+    // ------------------------------------------------------------------ checks before payment
+    axsLimitProblems(order) {
+        const partner = order.get_partner();
+        const partnerLimit = this.config.axs_customer_max_discount
+            ? this.axsRetail.partner_limits[partner?.id] || 0
+            : 0;
+        const minPrices = this.config.axs_min_price ? this.axsRetail.min_prices : {};
+        const lines = order
+            .get_orderlines()
+            .filter((line) => !this.axsIsRoundingLine(line))
+            .map((line) => ({
+                productId: line.product_id?.id,
+                name: line.get_full_product_name(),
+                unitPrice: line.get_unit_price(),
+                listPrice: line.product_id?.get_price(order.pricelist_id, line.get_quantity()) ?? line.get_unit_price(),
+                qty: line.get_quantity(),
+                discount: line.get_discount(),
+                isReduction: this.axsIsReductionLine(line),
+            }));
+        return limitProblems({ lines, minPrices, partnerLimit, format: (v) => this.axsFormat(v) });
+    },
+    async axsCheckBeforePayment(order) {
+        const { prices, discount } = this.axsLimitProblems(order);
+        const messages = [];
+        if (prices.length) {
+            messages.push(_t("Below the minimum price:") + "\n" + prices.join("\n"));
+        }
+        if (discount) {
+            messages.push(_t("Discount above the limit of the customer: %s", discount));
+        }
+        if (messages.length) {
+            if (this.config.axs_approve_limits) {
+                const ok = await this.axsAskManager(messages.join("\n"));
+                if (!ok) {
+                    return false;
+                }
+            } else {
+                this.axsAlert(_t("Limits exceeded"), messages.join("\n\n"));
+                return false;
+            }
+        }
+        if (this.config.axs_block_expired) {
+            const lots = [];
+            for (const line of order.get_orderlines()) {
+                for (const lot of line.pack_lot_ids || []) {
+                    if (lot.lot_name) {
+                        lots.push([line.product_id.id, lot.lot_name]);
+                    }
+                }
+            }
+            if (lots.length) {
+                const expired = await this.data.call("pos.config", "axs_check_lots", [[this.config.id], lots]);
+                if (expired.length) {
+                    this.axsAlert(_t("Expired lots"), expired.join("\n"));
+                    return false;
+                }
+            }
+        }
+        return true;
+    },
+    async pay() {
+        const order = this.get_order();
+        if (order && !(await this.axsCheckBeforePayment(order))) {
+            return;
+        }
+        return super.pay(...arguments);
+    },
+    axsWeightVolumeLabel(order) {
+        const totals = order.axsWeightVolume();
+        const parts = [];
+        if (this.config.axs_show_weight && totals.weight) {
+            parts.push(`${_t("Weight")} ${totals.weight} ${this.axsRetail.weight_uom}`);
+        }
+        if (this.config.axs_show_volume && totals.volume) {
+            parts.push(`${_t("Volume")} ${totals.volume} ${this.axsRetail.volume_uom}`);
+        }
+        return parts.join("  ·  ");
+    },
+});
