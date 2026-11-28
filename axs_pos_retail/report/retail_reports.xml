@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_pos_analysis" model="ir.actions.report">
+        <field name="name">Retail Report</field>
+        <field name="model">axs.pos.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">axs_pos_retail.report_pos_analysis</field>
+        <field name="report_file">axs_pos_retail.report_pos_analysis</field>
+    </record>
+
+    <template id="report_pos_analysis">
+        <t t-call="web.html_container">
+            <t t-foreach="reports" t-as="report">
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <h3 t-out="report['title']"/>
+                        <p class="text-muted" t-out="report['subtitle']"/>
+                        <t t-foreach="report['sections']" t-as="section">
+                            <h5 class="mt-4" t-out="section['title']"/>
+                            <table class="table table-sm" style="page-break-inside: auto;">
+                                <thead t-if="not section.get('kv')">
+                                    <tr>
+                                        <t t-foreach="section['columns']" t-as="col">
+                                            <th t-att-class="'text-end' if col['kind'] != 'text' else ''" t-out="col['label']"/>
+                                        </t>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-if="not section['rows']">
+                                        <td t-att-colspan="len(section['columns'])" class="text-muted">Nothing to show for this period.</td>
+                                    </tr>
+                                    <t t-foreach="section['rows']" t-as="row">
+                                        <tr t-if="section.get('kv')">
+                                            <td t-out="row[0]"/>
+                                            <td class="text-end" t-out="fmt(row[1], row[2])"/>
+                                        </tr>
+                                        <tr t-else="">
+                                            <t t-foreach="row" t-as="value">
+                                                <t t-set="kind" t-value="section['columns'][value_index]['kind']"/>
+                                                <td t-att-class="'text-end' if kind != 'text' else ''" t-out="fmt(value, kind)"/>
+                                            </t>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                                <tfoot t-if="section.get('totals') and section['rows']">
+                                    <tr class="fw-bold" style="border-top: 2px solid #333;">
+                                        <t t-foreach="section['totals']" t-as="value">
+                                            <t t-set="kind" t-value="section['columns'][value_index]['kind']"/>
+                                            <td t-att-class="'text-end' if kind != 'text' else ''" t-out="fmt(value, kind)"/>
+                                        </t>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </t>
+                        <p class="text-muted small mt-4">Amounts in <t t-out="report['currency']"/>.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_pos_receipt" model="ir.actions.report">
+        <field name="name">Order Receipt</field>
+        <field name="model">pos.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">axs_pos_retail.report_pos_receipt</field>
+        <field name="report_file">axs_pos_retail.report_pos_receipt</field>
+        <field name="print_report_name">'Receipt %s' % object.name</field>
+        <field name="binding_model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_pos_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page" style="max-width: 420px; margin: 0 auto; font-size: 13px;">
+                        <div class="text-center">
+                            <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 60px; max-width: 200px;" alt="Logo"/>
+                            <div class="fw-bold mt-2" t-out="o.company_id.name"/>
+                            <div t-if="o.company_id.phone" t-out="o.company_id.phone"/>
+                            <div t-if="o.company_id.vat">Tax ID: <t t-out="o.company_id.vat"/></div>
+                            <div class="mt-2" t-out="o.name"/>
+                            <div t-if="o.pos_reference" t-out="o.pos_reference"/>
+                            <div t-out="o.date_order" t-options="{'widget': 'datetime'}"/>
+                            <div t-if="o.user_id">Served by <t t-out="o.user_id.name"/></div>
+                            <div t-if="o.partner_id">Customer: <t t-out="o.partner_id.display_name"/></div>
+                        </div>
+                        <table class="table table-sm mt-3">
+                            <tbody>
+                                <tr t-foreach="o._axs_receipt_lines()" t-as="line">
+                                    <td>
+                                        <div t-out="line.full_product_name or line.product_id.display_name"/>
+                                        <div class="text-muted small">
+                                            <t t-out="line.qty"/> x <span t-out="line.price_unit" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            <t t-if="line.discount"> (-<t t-out="'%g' % line.discount"/>%)</t>
+                                        </div>
+                                    </td>
+                                    <td class="text-end" t-out="line.price_subtotal_incl" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table table-sm">
+                            <tr><td>Taxes</td><td class="text-end" t-out="o.amount_tax" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></tr>
+                            <tr class="fw-bold"><td>Total</td><td class="text-end" t-out="o.amount_total" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></tr>
+                            <tr t-foreach="o.payment_ids" t-as="payment">
+                                <td t-out="payment.payment_method_id.name"/>
+                                <td class="text-end" t-out="payment.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                            </tr>
+                        </table>
+                        <div t-if="o.axs_note" class="mt-2"><b>Note:</b> <t t-out="o.axs_note"/></div>
+                        <div t-if="o.axs_signature" class="mt-3 text-center">
+                            <img t-att-src="image_data_uri(o.axs_signature)" style="max-height: 90px; max-width: 300px;" alt="Signature"/>
+                            <div class="small text-muted">Signed<t t-if="o.axs_signed_by"> by <t t-out="o.axs_signed_by"/></t></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

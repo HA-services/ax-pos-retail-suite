@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_config_suite_form_retail" model="ir.ui.view">
+        <field name="name">pos.config.axs.retail.form</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="axs_pos_suite.view_pos_config_suite_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <h2 class="mt-4">Retail Suite</h2>
+                <group>
+                    <group string="Customers">
+                        <field name="axs_default_partner_id"/>
+                        <field name="axs_customer_max_discount"/>
+                    </group>
+                    <group string="Cart">
+                        <field name="axs_line_discount"/>
+                        <field name="axs_clear_cart"/>
+                        <field name="axs_clear_confirm" invisible="not axs_clear_cart"/>
+                        <field name="axs_min_price"/>
+                        <field name="axs_extra_barcodes"/>
+                    </group>
+                    <group string="Order Rounding">
+                        <field name="axs_rounding"/>
+                        <field name="axs_rounding_product_id" invisible="not axs_rounding" required="axs_rounding"/>
+                        <field name="axs_rounding_step" invisible="not axs_rounding"/>
+                        <field name="axs_rounding_method" invisible="not axs_rounding"/>
+                    </group>
+                    <group string="Products">
+                        <field name="axs_product_sets"/>
+                        <field name="axs_product_set_ids" widget="many2many_tags" invisible="not axs_product_sets"/>
+                        <field name="axs_suggestions"/>
+                        <field name="axs_list_view"/>
+                    </group>
+                    <group string="Display">
+                        <field name="axs_show_code"/>
+                        <field name="axs_show_weight"/>
+                        <field name="axs_show_volume"/>
+                        <field name="axs_night_mode"/>
+                        <field name="axs_shortcuts"/>
+                    </group>
+                    <group string="Notes and Signature">
+                        <field name="axs_note_presets"/>
+                        <field name="axs_signature"/>
+                        <field name="axs_signature_required" invisible="not axs_signature"/>
+                        <field name="axs_signature_receipt" invisible="not axs_signature"/>
+                    </group>
+                    <group string="Manager Approval">
+                        <field name="axs_manager_pin_set" invisible="1"/>
+                        <field name="axs_manager_pin" password="True" placeholder="4 to 12 digits"/>
+                        <div colspan="2" class="text-muted" invisible="not axs_manager_pin_set">
+                            A PIN is set. Type a new one to replace it.
+                            <button name="axs_clear_manager_pin" type="object" string="Remove PIN" class="btn-link p-0"/>
+                        </div>
+                        <field name="axs_approve_limits"/>
+                        <field name="axs_approve_clear"/>
+                        <field name="axs_approve_refund"/>
+                    </group>
+                    <group string="Documents and Payments">
+                        <field name="axs_purchase"/>
+                        <field name="axs_purchase_confirm" invisible="not axs_purchase"/>
+                        <field name="axs_advance_payment"/>
+                        <field name="axs_advance_journal_ids" widget="many2many_tags" invisible="not axs_advance_payment" required="axs_advance_payment"/>
+                        <field name="axs_whatsapp"/>
+                        <field name="axs_whatsapp_message" invisible="not axs_whatsapp"/>
+                        <div colspan="2" class="text-muted" invisible="not axs_whatsapp">
+                            You can use {customer}, {company}, {order} and {total} in the message.
+                        </div>
+                    </group>
+                    <group string="Lots and Sessions">
+                        <field name="axs_block_expired"/>
+                        <field name="axs_auto_close"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
