@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+access_product_set_user,axs.pos.product.set user,axs.pos.product.set,point_of_sale.group_pos_user,r,
+access_product_set_manager,axs.pos.product.set manager,axs.pos.product.set,point_of_sale.group_pos_manager,crud,
+access_product_set_line_user,axs.pos.product.set.line user,axs.pos.product.set.line,point_of_sale.group_pos_user,r,
+access_product_set_line_manager,axs.pos.product.set.line manager,axs.pos.product.set.line,point_of_sale.group_pos_manager,crud,
+access_note_preset_user,axs.pos.note.preset user,axs.pos.note.preset,point_of_sale.group_pos_user,r,
+access_note_preset_manager,axs.pos.note.preset manager,axs.pos.note.preset,point_of_sale.group_pos_manager,crud,
+access_product_barcode_user,axs.product.barcode user,axs.product.barcode,base.group_user,r,
+access_product_barcode_pos_user,axs.product.barcode pos user,axs.product.barcode,point_of_sale.group_pos_user,r,
+access_product_barcode_pos_manager,axs.product.barcode pos manager,axs.product.barcode,point_of_sale.group_pos_manager,crud,
+access_product_barcode_sale_manager,axs.product.barcode sales manager,axs.product.barcode,sales_team.group_sale_manager,crud,
+access_product_barcode_stock_manager,axs.product.barcode stock manager,axs.product.barcode,stock.group_stock_manager,crud,
+access_order_import,axs.pos.order.import manager,axs.pos.order.import,point_of_sale.group_pos_manager,crud,
+access_report_wizard,axs.pos.report.wizard manager,axs.pos.report.wizard,point_of_sale.group_pos_manager,crud,
+rule_product_set_company,POS product sets: allowed companies,axs.pos.product.set,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
